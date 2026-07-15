@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dmpsnn"
+version = "0.1.0"
+description = "Reproduction and benchmarking of dual-memory-pathway spiking neural networks"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+neuromorphic = ["tonic>=1.4"]
+
+[tool.setuptools.packages.find]
+include = ["dmpsnn*"]

@@ -1,0 +1,33 @@
+# Permuted Sequential MNIST — the flagship long-range-memory benchmark.
+# Paper: hidden=200, 2 layers, d=100, theta=300, lr=0.005, 50 epochs, tau=2.0
+seed: 42
+device: auto
+
+dataset:
+  name: psmnist
+  data_root: ../Code/data      # reuses the MNIST already downloaded in Code/
+  batch_size: 512              # paper uses 128; 512 is ~4x faster on MPS (LIF loop is launch-bound)
+  num_workers: 2
+
+model:
+  name: dmp_snn                 # fsnn | rsnn | dsnn | dmp_snn
+  hidden_sizes: [200, 200]
+  beta: 0.5                     # tau=2.0 → beta=0.5
+  threshold: 1.0
+  mem_dim: 100
+  mem_theta: 300.0
+  tau: 2.0
+  dropout: 0.0                  # paper PS-MNIST: no dropout
+  init_std: 0.02
+  mem_update_interval: 1
+
+train:
+  epochs: 25
+  lr: 0.005
+  optimizer: adam
+  grad_clip: 0.0
+  log_every: 50
+  scheduler_step_size: 100
+  scheduler_gamma: 0.5
+
+output_dir: outputs

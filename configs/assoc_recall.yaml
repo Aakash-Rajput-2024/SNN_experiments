@@ -1,0 +1,38 @@
+# Associative-recall / variable-binding falsifier (synthetic, generated on the fly).
+# Short sequences so the full-N^2 fasthebb_snn fits under BPTT. Memory sized for T~28.
+seed: 42
+device: auto
+
+dataset:
+  name: assoc_recall
+  num_symbols: 16        # K → input_size and num_classes; chance = 1/16 = 6.25%
+  num_pairs: 4           # P — capacity axis (raise to stress storage)
+  delay: 16              # D — persistence axis (raise to stress retention)
+  query_steps: 4
+  n_train: 20000
+  n_test: 4000
+  batch_size: 128
+
+model:
+  name: lowrank_hebb_snn
+  hidden_sizes: [128]
+  beta: 0.5
+  threshold: 1.0
+  mem_dim: 32            # for the DMP/selective backbones (small: T is short)
+  mem_theta: 28.0
+  tau: 2.0
+  dropout: 0.0
+  init_std: 0.02
+  rank: 16              # low-rank Hebbian fast-weights rank
+  hebb_eta: 0.1         # lateral gain (grafts override to 0 internally at init)
+
+train:
+  epochs: 25
+  lr: 0.001
+  optimizer: adam
+  grad_clip: 0.0
+  log_every: 0
+  scheduler_step_size: 100
+  scheduler_gamma: 0.5
+
+output_dir: outputs

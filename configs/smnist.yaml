@@ -1,0 +1,33 @@
+# Sequential MNIST — pixels fed one at a time (spatial order preserved).
+# Paper: hidden=200, 2 layers, d=100, theta=300, lr=0.001, 50 epochs
+seed: 42
+device: auto
+
+dataset:
+  name: smnist
+  data_root: ../Code/data
+  batch_size: 128
+  num_workers: 2
+
+model:
+  name: dmp_snn
+  hidden_sizes: [200, 200]
+  beta: 0.5
+  threshold: 1.0
+  mem_dim: 100
+  mem_theta: 300.0
+  tau: 2.0
+  dropout: 0.0
+  init_std: 0.02
+  mem_update_interval: 1
+
+train:
+  epochs: 25
+  lr: 0.001
+  optimizer: adam
+  grad_clip: 0.0
+  log_every: 50
+  scheduler_step_size: 150
+  scheduler_gamma: 0.5
+
+output_dir: outputs

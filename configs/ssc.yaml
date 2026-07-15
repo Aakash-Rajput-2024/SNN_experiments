@@ -1,0 +1,38 @@
+# Spiking Speech Commands — larger event-based audio. Requires: pip install tonic
+# Paper: hidden=128, 2 layers, d=10, theta=250, lr=0.1, 200 epochs, batch=256
+seed: 42
+device: auto
+
+dataset:
+  name: ssc
+  data_root: data
+  batch_size: 128
+  num_workers: 0
+  n_steps: 250            # paper uses TT=250 for SSC
+  cache: disk             # SSC is too big for RAM (~13 GB uint8) -> disk-cache, shared across runs
+  cache_dir: data/cache
+
+model:
+  name: dmp_snn
+  hidden_sizes: [128, 128]
+  beta: 0.5
+  threshold: 1.0
+  mem_dim: 10
+  mem_theta: 250.0
+  mem_dim_mid: 16         # medium branch (mts_* / *_tri models): distinct SHORTER timescale
+  theta_mid: 60.0         # < slow theta=250 so the medium pathway is genuinely faster
+  tau: 2.0
+  dropout: 0.0            # paper SSC: defined but unused
+  init_std: 0.02
+  mem_update_interval: 1
+
+train:
+  epochs: 25
+  lr: 0.1
+  optimizer: adam
+  grad_clip: 0.0
+  log_every: 20
+  scheduler_step_size: 80
+  scheduler_gamma: 0.5
+
+output_dir: outputs

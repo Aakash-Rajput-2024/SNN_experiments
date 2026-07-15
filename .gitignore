@@ -1,0 +1,39 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# ---- Datasets (large; download on first use via tonic / torchvision) ----
+data/
+
+# ---- Model checkpoints & weights (large; regenerable by training) ----
+*.pt
+*.pth
+benchmarks/checkpoints/
+outputs/
+
+# ---- Local run logs / scratch ----
+runs_local/
+nohup.out
+*.tmp
+benchmarks/results/*.tmp
+
+# ---- Parked / non-shipping files (cluster infra, editor state, old artifacts) ----
+junk/
+
+# ---- Editor / OS ----
+.claude/
+.DS_Store
+.idea/
+.vscode/
+
+# NOTE: benchmarks/results/*.csv and benchmarks/results/figures*/ ARE tracked on
+# purpose — they are the committed record of results (checkpoints/data are not).

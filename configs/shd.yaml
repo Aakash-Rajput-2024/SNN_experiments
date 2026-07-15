@@ -1,0 +1,38 @@
+# Spiking Heidelberg Digits — event-based audio. Requires: pip install tonic
+# Paper: hidden=128, 2 layers, d=10, theta=40, lr=0.005 AdamW(wd=0.1), 100 epochs
+seed: 42
+device: auto
+
+dataset:
+  name: shd
+  data_root: data
+  batch_size: 128
+  num_workers: 0          # tonic datasets prefer 0 workers on macOS
+  n_steps: 100            # time bins the events are binned into
+  cache: memory           # SHD frames fit in RAM (~0.55 GB uint8) -> epochs compute-bound
+
+model:
+  name: dmp_snn
+  hidden_sizes: [128, 128]
+  beta: 0.5
+  threshold: 1.0
+  mem_dim: 10
+  mem_theta: 40.0
+  mem_dim_mid: 8          # medium branch (mts_* / *_tri models): distinct SHORTER timescale
+  theta_mid: 10.0         # < slow theta=40 so the medium pathway is genuinely faster
+  tau: 2.0
+  dropout: 0.2            # paper SHD: dropout=0.2 between layers
+  init_std: 0.01          # paper SHD: std=0.01
+  mem_update_interval: 1
+
+train:
+  epochs: 25
+  lr: 0.005
+  optimizer: adamw
+  weight_decay: 0.1
+  grad_clip: 0.0
+  log_every: 20
+  scheduler_step_size: 50
+  scheduler_gamma: 0.5
+
+output_dir: outputs
