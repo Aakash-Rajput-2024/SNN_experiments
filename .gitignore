@@ -12,7 +12,10 @@ dist/
 venv/
 
 # ---- Datasets (large; download on first use via tonic / torchvision) ----
-data/
+# NOTE: leading slash anchors this to the repo ROOT. Without it, the pattern also
+# matched dmpsnn/data/ (the data-LOADER package), silently excluding it from the
+# repo and making every clone fail on `import dmpsnn.data`.
+/data/
 
 # ---- Model checkpoints & weights (large; regenerable by training) ----
 *.pt
